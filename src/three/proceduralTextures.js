@@ -1049,3 +1049,97 @@ export function createContactTerminalTexture() {
   texture.colorSpace = THREE.SRGBColorSpace;
   return texture;
 }
+
+export function createBookPageTexture(side = 'left') {
+  const width = 512;
+  const height = 640;
+  const canvas = document.createElement('canvas');
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext('2d');
+
+  // Crisp luminous parchment-tech folio background
+  const grad = ctx.createLinearGradient(0, 0, width, height);
+  grad.addColorStop(0, side === 'left' ? '#e8f4fc' : '#f1edfe');
+  grad.addColorStop(1, '#f8fafc');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, width, height);
+
+  ctx.strokeStyle = side === 'left' ? '#0284c7' : '#7c3aed';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(22, 22, width - 44, height - 44);
+
+  ctx.fillStyle = side === 'left' ? '#0369a1' : '#5b21b6';
+  ctx.font = 'bold 20px monospace';
+  ctx.fillText(
+    side === 'left' ? 'ANMOL KUMAR // EDUCATION' : 'ACADEMIC ARCHIVE // AKU',
+    42,
+    66
+  );
+
+  ctx.strokeStyle = 'rgba(15, 23, 42, 0.22)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(42, 84);
+  ctx.lineTo(width - 42, 84);
+  ctx.stroke();
+
+  if (side === 'left') {
+    ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 34px sans-serif';
+    ctx.fillText('BCA • SITYOG', 42, 140);
+    ctx.fillStyle = '#334155';
+    ctx.font = '20px monospace';
+    ctx.fillText('2025 – 2028  |  AKU PATNA', 42, 174);
+
+    ctx.strokeStyle = '#0284c7';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(width / 2, 280, 62, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(width / 2, 280, 42, 0, Math.PI * 1.5);
+    ctx.stroke();
+    ctx.fillStyle = '#0369a1';
+    ctx.font = 'bold 24px monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('CS / DEV', width / 2, 288);
+    ctx.textAlign = 'left';
+
+    for (let i = 0; i < 6; i += 1) {
+      ctx.fillStyle = i === 0 ? '#0284c7' : 'rgba(15, 23, 42, 0.72)';
+      ctx.fillRect(42, 390 + i * 28, i === 5 ? 260 : width - 84, 8);
+    }
+  } else {
+    ctx.fillStyle = '#0f172a';
+    ctx.font = 'bold 30px sans-serif';
+    ctx.fillText('MILESTONES', 42, 138);
+
+    const chapters = [
+      '01 • BCA (2nd Year • AKU)',
+      '02 • ADCA (Completed)',
+      '03 • Class 12th (BSEB 62.2%)',
+      '04 • Class 10th (BSEB 66.8%)',
+    ];
+    chapters.forEach((ch, idx) => {
+      const y = 188 + idx * 78;
+      ctx.fillStyle = idx % 2 === 0 ? '#e0f2fe' : '#ede9fe';
+      ctx.fillRect(42, y, width - 84, 54);
+      ctx.strokeStyle = idx % 2 === 0 ? '#0284c7' : '#7c3aed';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(42, y, width - 84, 54);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 21px monospace';
+      ctx.fillText(ch, 58, y + 34);
+    });
+  }
+
+  ctx.fillStyle = '#475569';
+  ctx.font = 'bold 18px monospace';
+  ctx.fillText(side === 'left' ? 'PAGE 01' : 'PAGE 02', width - 120, height - 44);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 4;
+  return texture;
+}

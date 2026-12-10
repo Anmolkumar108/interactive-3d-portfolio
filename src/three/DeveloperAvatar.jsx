@@ -9,7 +9,7 @@ import {
   resolveStudioCollision,
 } from '../data/navigationMap';
 import { CHAIR_CONFIG } from '../data/roomConfig';
-import { createAvatarFaceTexture } from './proceduralTextures';
+import { createAvatarFaceTexture, createBookPageTexture } from './proceduralTextures';
 
 const GLB_CANDIDATES = [
   '/models/anmol-kumar.glb',
@@ -113,6 +113,8 @@ export default function DeveloperAvatar({
   const [photoTexData, setPhotoTexData] = useState(null); // { texture, aspect }
 
   const fallbackFaceTex = useMemo(() => createAvatarFaceTexture(), []);
+  const bookLeftPageTex = useMemo(() => createBookPageTexture('left'), []);
+  const bookRightPageTex = useMemo(() => createBookPageTexture('right'), []);
 
   const torsoGeo = useMemo(() => {
     const pts = [
@@ -142,10 +144,12 @@ export default function DeveloperAvatar({
   useEffect(() => {
     return () => {
       fallbackFaceTex.dispose();
+      bookLeftPageTex.dispose();
+      bookRightPageTex.dispose();
       torsoGeo.dispose();
       pelvisGeo.dispose();
     };
-  }, [fallbackFaceTex, torsoGeo, pelvisGeo]);
+  }, [fallbackFaceTex, bookLeftPageTex, bookRightPageTex, torsoGeo, pelvisGeo]);
 
   // Detect rigged GLB or local reference photo in /public/
   useEffect(() => {
@@ -876,7 +880,7 @@ export default function DeveloperAvatar({
               <cylinderGeometry args={[0.012, 0.012, 0.22, 12]} />
               <meshStandardMaterial color="#00d4ff" emissive="#00d4ff" emissiveIntensity={1.6} />
             </mesh>
-            {/* Left Half Cover & Printed Page */}
+            {/* Left Half Cover & Printed Folio Page */}
             <group position={[-0.085, 0.012, 0]} rotation={[0, 0, -0.24]}>
               <mesh castShadow>
                 <boxGeometry args={[0.17, 0.014, 0.22]} />
@@ -884,10 +888,20 @@ export default function DeveloperAvatar({
               </mesh>
               <mesh position={[0, 0.01, 0]}>
                 <boxGeometry args={[0.155, 0.008, 0.205]} />
-                <meshStandardMaterial color="#f0f9ff" emissive="#bae6fd" emissiveIntensity={0.45} />
+                <meshStandardMaterial color="#f8fafc" roughness={0.85} />
+              </mesh>
+              <mesh position={[0, 0.015, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+                <planeGeometry args={[0.15, 0.196]} />
+                <meshStandardMaterial
+                  map={bookLeftPageTex}
+                  emissiveMap={bookLeftPageTex}
+                  emissive="#ffffff"
+                  emissiveIntensity={0.4}
+                  roughness={0.9}
+                />
               </mesh>
             </group>
-            {/* Right Half Cover & Printed Page */}
+            {/* Right Half Cover & Printed Folio Page */}
             <group position={[0.085, 0.012, 0]} rotation={[0, 0, 0.24]}>
               <mesh castShadow>
                 <boxGeometry args={[0.17, 0.014, 0.22]} />
@@ -895,7 +909,17 @@ export default function DeveloperAvatar({
               </mesh>
               <mesh position={[0, 0.01, 0]}>
                 <boxGeometry args={[0.155, 0.008, 0.205]} />
-                <meshStandardMaterial color="#f5f3ff" emissive="#ddd6fe" emissiveIntensity={0.45} />
+                <meshStandardMaterial color="#f8fafc" roughness={0.85} />
+              </mesh>
+              <mesh position={[0, 0.015, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+                <planeGeometry args={[0.15, 0.196]} />
+                <meshStandardMaterial
+                  map={bookRightPageTex}
+                  emissiveMap={bookRightPageTex}
+                  emissive="#ffffff"
+                  emissiveIntensity={0.4}
+                  roughness={0.9}
+                />
               </mesh>
             </group>
           </group>

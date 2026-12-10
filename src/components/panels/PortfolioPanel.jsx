@@ -77,6 +77,7 @@ export default function PortfolioPanel({
     message: '',
   });
   const [formError, setFormError] = useState('');
+  const [formSending, setFormSending] = useState(false);
   const [formSubmittedDraft, setFormSubmittedDraft] = useState(null);
   const [copiedDraft, setCopiedDraft] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -147,7 +148,7 @@ export default function PortfolioPanel({
     setSelectedCertificate(cert);
   };
 
-  const handleFormSubmit = (e) => {
+  const handleFormSubmit = async (e) => {
     e.preventDefault();
     const name = formState.name.trim();
     const email = formState.email.trim();
@@ -167,13 +168,63 @@ export default function PortfolioPanel({
     }
 
     setFormError('');
-    setFormSubmittedDraft({
-      name,
-      email,
-      subject,
-      message,
-      createdAt: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-    });
+    setFormSending(true);
+    setFormSubmittedDraft(null);
+
+    const targetEmail = section?.email || 'akanmolbhumihar09@gmail.com';
+    const timeLabel = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          _replyto: email,
+          _subject: `[FUTUREVERSE Portfolio] ${subject}`,
+          message,
+          _template: 'table',
+          _captcha: 'false',
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && (data.success === true || data.success === 'true')) {
+        setFormSubmittedDraft({
+          name,
+          email,
+          subject,
+          message,
+          delivered: true,
+          createdAt: timeLabel,
+        });
+        setFormState({ name: '', email: '', subject: '', message: '' });
+      } else {
+        setFormSubmittedDraft({
+          name,
+          email,
+          subject,
+          message,
+          delivered: false,
+          serverNote: data?.message || 'Direct delivery requires first-time FormSubmit activation or email fallback.',
+          createdAt: timeLabel,
+        });
+      }
+    } catch {
+      setFormSubmittedDraft({
+        name,
+        email,
+        subject,
+        message,
+        delivered: false,
+        createdAt: timeLabel,
+      });
+    } finally {
+      setFormSending(false);
+    }
   };
 
   const handleCopyComposedMessage = () => {
@@ -1430,48 +1481,77 @@ export default function PortfolioPanel({
                   )}
 
                   {formSubmittedDraft && (
-                    <div className="space-y-2 rounded-xl border border-cyan-400/40 bg-cyan-500/10 p-3 text-xs text-cyan-100">
-                      <p className="font-semibold text-cyan-200">
-                        Inquiry ready to send ({formSubmittedDraft.createdAt})
+                    <div
+                      className={`space-y-2 rounded-xl border p-3 text-xs ${
+                        formSubmittedDraft.delivered
+                          ? 'border-emerald-400/45 bg-emerald-500/10 text-emerald-100'
+                          : 'border-cyan-400/40 bg-cyan-500/10 text-cyan-100'
+                      }`}
+                    >
+                      <p
+                        className={`font-semibold ${
+                          formSubmittedDraft.delivered ? 'text-emerald-300' : 'text-cyan-200'
+                        }`}
+                      >
+                        {formSubmittedDraft.delivered
+                          ? `Message sent directly to Anmol's Gmail! (${formSubmittedDraft.createdAt})`
+                          : `Direct service fallback ready (${formSubmittedDraft.createdAt})`}
                       </p>
                       <p className="text-[11px] leading-relaxed text-slate-300">
-                        Click &ldquo;Open Email App&rdquo; to send directly to{' '}
-                        <strong className="text-white">{section.email}</strong>, or copy the formatted message below.
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        {section.email && (
-                          <a
-                            href={`mailto:${section.email}?subject=${encodeURIComponent(
-                              formSubmittedDraft.subject
-                            )}&body=${encodeURIComponent(
-                              `Hi Anmol,\n\nFrom: ${formSubmittedDraft.name} (${formSubmittedDraft.email})\n\n${formSubmittedDraft.message}`
-                            )}`}
-                            className="rounded-lg border border-cyan-400/50 bg-cyan-500/20 px-3 py-1 font-mono text-[11px] font-semibold text-cyan-100 hover:bg-cyan-500/30"
-                          >
-                            Open Email App ↗
-                          </a>
+                        {formSubmittedDraft.delivered ? (
+                          <>
+                            Delivered to <strong className="text-white">{section.email}</strong>. (Note: On very first live site submission, confirm the one-time FormSubmit activation link in Gmail if prompted.)
+                          </>
+                        ) : (
+                          <>
+                            {formSubmittedDraft.serverNote ||
+                              'Network or blocker prevented direct relay.'}{' '}
+                            Click &ldquo;Open Email App&rdquo; to send directly to{' '}
+                            <strong className="text-white">{section.email}</strong> or copy below.
+                          </>
                         )}
-                        <button
-                          type="button"
-                          onClick={handleCopyComposedMessage}
-                          className="rounded-lg border border-cyan-400/45 bg-slate-950/75 px-3 py-1 font-mono text-[11px] text-cyan-200 hover:bg-slate-900 cursor-pointer"
-                        >
-                          {copiedDraft ? 'Copied Draft!' : 'Copy Formatted Message'}
-                        </button>
-                        <a
-                          href={section.links[1].url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="rounded-lg border border-violet-400/45 bg-violet-500/15 px-3 py-1 font-mono text-[11px] text-violet-200"
-                        >
-                          Message on LinkedIn ↗
-                        </a>
-                      </div>
+                      </p>
+                      {!formSubmittedDraft.delivered && (
+                        <div className="flex flex-wrap gap-2">
+                          {section.email && (
+                            <a
+                              href={`mailto:${section.email}?subject=${encodeURIComponent(
+                                formSubmittedDraft.subject
+                              )}&body=${encodeURIComponent(
+                                `Hi Anmol,\n\nFrom: ${formSubmittedDraft.name} (${formSubmittedDraft.email})\n\n${formSubmittedDraft.message}`
+                              )}`}
+                              className="rounded-lg border border-cyan-400/50 bg-cyan-500/20 px-3 py-1 font-mono text-[11px] font-semibold text-cyan-100 hover:bg-cyan-500/30"
+                            >
+                              Open Email App ↗
+                            </a>
+                          )}
+                          <button
+                            type="button"
+                            onClick={handleCopyComposedMessage}
+                            className="rounded-lg border border-cyan-400/45 bg-slate-950/75 px-3 py-1 font-mono text-[11px] text-cyan-200 hover:bg-slate-900 cursor-pointer"
+                          >
+                            {copiedDraft ? 'Copied Draft!' : 'Copy Formatted Message'}
+                          </button>
+                          <a
+                            href={section.links[1].url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="rounded-lg border border-violet-400/45 bg-violet-500/15 px-3 py-1 font-mono text-[11px] text-violet-200"
+                          >
+                            Message on LinkedIn ↗
+                          </a>
+                        </div>
+                      )}
                     </div>
                   )}
 
-                  <NeonButton type="submit" variant="primary" className="w-full py-2.5 text-xs">
-                    Send Message
+                  <NeonButton
+                    type="submit"
+                    variant="primary"
+                    disabled={formSending}
+                    className="w-full py-2.5 text-xs disabled:opacity-60"
+                  >
+                    {formSending ? 'Sending to Gmail...' : 'Send Message'}
                   </NeonButton>
                 </form>
               </div>
