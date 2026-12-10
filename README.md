@@ -83,6 +83,8 @@ interactive-3d-portfolio/
 │       ├── anmol-profile.jpg         # Developer portrait used in Home, About & 3D Wall Frame
 │       ├── cert-deloitte.png         # Deloitte Technology Job Simulation preview
 │       └── cert-python.png           # freeCodeCamp Python Developer Certification preview
+├── api/
+│   └── contact.js                    # Vercel serverless Gmail SMTP handler (/api/contact)
 ├── src/
 │   ├── components/
 │   │   ├── desktop/                  # Triple-monitor Desktop OS overlay
@@ -133,6 +135,13 @@ npm run dev
 # 5. Build for production
 npm run build
 ```
+
+### Direct Contact Email Setup (Vercel SMTP)
+1. Enable **2-Step Verification** in your Google Account and create a 16-character **App Password**.
+2. In Vercel **Project Settings → Environment Variables**, add:
+   - `GMAIL_USER` = `akanmolbhumihar09@gmail.com`
+   - `GMAIL_APP_PASSWORD` = your 16-character App Password
+3. Redeploy on Vercel—the Contact form posts to `/api/contact` and delivers emails directly to your Gmail inbox.
 
 ---
 

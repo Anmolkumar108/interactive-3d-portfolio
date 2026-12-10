@@ -173,9 +173,11 @@ export default function PortfolioPanel({
 
     const targetEmail = section?.email || 'akanmolbhumihar09@gmail.com';
     const timeLabel = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 8000);
 
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -184,15 +186,13 @@ export default function PortfolioPanel({
         body: JSON.stringify({
           name,
           email,
-          _replyto: email,
-          _subject: `[FUTUREVERSE Portfolio] ${subject}`,
+          subject,
           message,
-          _template: 'table',
-          _captcha: 'false',
         }),
+        signal: controller.signal,
       });
       const data = await res.json().catch(() => ({}));
-      if (res.ok && (data.success === true || data.success === 'true')) {
+      if (res.ok && data.ok) {
         setFormSubmittedDraft({
           name,
           email,
@@ -209,20 +209,29 @@ export default function PortfolioPanel({
           subject,
           message,
           delivered: false,
-          serverNote: data?.message || 'Direct delivery requires first-time FormSubmit activation or email fallback.',
+          serverNote:
+            data?.code === 'SMTP_NOT_CONFIGURED'
+              ? 'Server SMTP is ready—add GMAIL_APP_PASSWORD in Vercel Environment Variables to enable 1-click inbox delivery.'
+              : data?.error ||
+                `Direct server relay unavailable (${res.status}). Use "Open Email App" below to send straight to ${targetEmail}.`,
           createdAt: timeLabel,
         });
       }
-    } catch {
+    } catch (err) {
       setFormSubmittedDraft({
         name,
         email,
         subject,
         message,
         delivered: false,
+        serverNote:
+          err?.name === 'AbortError'
+            ? 'Request timed out after 8 seconds. Use "Open Email App" below.'
+            : 'Unable to reach /api/contact endpoint. Use "Open Email App" below.',
         createdAt: timeLabel,
       });
     } finally {
+      clearTimeout(timeoutId);
       setFormSending(false);
     }
   };
@@ -1500,7 +1509,7 @@ export default function PortfolioPanel({
                       <p className="text-[11px] leading-relaxed text-slate-300">
                         {formSubmittedDraft.delivered ? (
                           <>
-                            Delivered to <strong className="text-white">{section.email}</strong>. (Note: On very first live site submission, confirm the one-time FormSubmit activation link in Gmail if prompted.)
+                            Delivered straight to <strong className="text-white">{section.email}</strong> via Gmail SMTP.
                           </>
                         ) : (
                           <>
