@@ -16,6 +16,7 @@ export default function DesktopOSOverlay({
 }) {
   const windowRef = useRef(null);
   const [dashboardSubTab, setDashboardSubTab] = useState('keyboard');
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
   useEffect(() => {
     if (!activeTab || !windowRef.current) return undefined;
@@ -205,7 +206,7 @@ export default function DesktopOSOverlay({
                               rel="noreferrer"
                               className="rounded-xl border border-violet-400/40 bg-violet-500/15 px-3.5 py-2 font-mono text-xs text-violet-200"
                             >
-                              Live Demo ↗
+                              {proj.demoLabel || 'Live Demo'} ↗
                             </a>
                           )}
                         </div>
@@ -367,10 +368,31 @@ export default function DesktopOSOverlay({
 
                 {dashboardSubTab === 'phone' && (
                   <div className="space-y-3">
-                    <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">
-                      <p className="font-mono text-xs text-cyan-300">EMAIL STATUS</p>
-                      <p className="mt-1 text-xs text-slate-300">{contactData.emailStatusNote}</p>
-                    </div>
+                    {contactData.email && (
+                      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-cyan-400/35 bg-cyan-500/10 p-4">
+                        <div>
+                          <p className="font-mono text-xs text-cyan-300">DIRECT EMAIL</p>
+                          <a
+                            href={`mailto:${contactData.email}`}
+                            className="mt-0.5 block font-mono text-sm font-semibold text-white hover:text-cyan-200"
+                          >
+                            {contactData.email}
+                          </a>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            navigator.clipboard?.writeText(contactData.email).then(() => {
+                              setCopiedEmail(true);
+                              setTimeout(() => setCopiedEmail(false), 2000);
+                            });
+                          }}
+                          className="rounded-lg border border-cyan-400/45 bg-slate-950/75 px-3 py-1.5 font-mono text-xs text-cyan-200 hover:bg-slate-900 cursor-pointer"
+                        >
+                          {copiedEmail ? 'Copied!' : 'Copy Email'}
+                        </button>
+                      </div>
+                    )}
                     {contactData.links.map((l) => (
                       <a
                         key={l.label}

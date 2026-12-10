@@ -100,7 +100,7 @@ export const PORTFOLIO_OBJECTS = {
       github: 'https://github.com/Anmolkumar108',
       linkedin: 'https://www.linkedin.com/in/anmol-kumar-361b90343/',
       leetcode: 'https://leetcode.com/u/anmolsingh001/',
-      email: null,
+      email: 'akanmolbhumihar09@gmail.com',
     },
     quickNav: [
       { id: 'projects', label: 'Explore My Projects' },
@@ -438,8 +438,9 @@ export const PORTFOLIO_OBJECTS = {
           'Student productivity tools',
         ],
         tech: ['React Native', 'Expo', 'TypeScript', 'FastAPI', 'Python', 'PostgreSQL'],
-        github: null,
-        demo: null,
+        github: 'https://github.com/Anmolkumar108/StudyMate-AI-Android-APK',
+        demo: 'https://study-mate-ai-android-apk.vercel.app/download',
+        demoLabel: 'Download APK / Live',
       },
       {
         id: 'kisansetu',
@@ -461,8 +462,9 @@ export const PORTFOLIO_OBJECTS = {
           'AI-assisted fair pricing',
         ],
         tech: ['Hackathon Project', 'AgriTech Platform', 'Supply Pooling', 'AI Fair Pricing'],
-        github: null,
-        demo: null,
+        github: 'https://github.com/Anmolkumar108/Hackathon-Project',
+        demo: 'https://code-builder-project.vercel.app/',
+        demoLabel: 'Live Website',
       },
       {
         id: 'sanskari-ai',
@@ -481,7 +483,7 @@ export const PORTFOLIO_OBJECTS = {
           'Interactive screen analysis',
         ],
         tech: ['Python', 'Google Gemini Live', 'LiveKit', 'PyQt6', 'SQLite'],
-        github: null,
+        github: 'https://github.com/Anmolkumar108/Sanskari-AI-Assistant',
         demo: null,
       },
       {
@@ -501,7 +503,7 @@ export const PORTFOLIO_OBJECTS = {
           'Voice functionality & AI assistant section',
         ],
         tech: ['Python', 'CustomTkinter', 'SQLite', 'SymPy'],
-        github: null,
+        github: 'https://github.com/Anmolkumar108/Calculator-App-Py',
         demo: null,
       },
       {
@@ -510,7 +512,7 @@ export const PORTFOLIO_OBJECTS = {
         title: 'FUTUREVERSE',
         headlineRole: 'Interactive 3D Developer Portfolio',
         category: '3D Web Experience',
-        status: 'In Development',
+        status: 'Live & Deployed',
         accent: '#38bdf8',
         description:
           'An immersive 3D portfolio experience designed to showcase my profile, technical skills, education, projects, achievements, and development journey through an interactive virtual workspace.',
@@ -521,8 +523,9 @@ export const PORTFOLIO_OBJECTS = {
           'Developer workstation & portfolio exploration',
         ],
         tech: ['React', 'Three.js', 'React Three Fiber', 'GSAP', 'Tailwind CSS'],
-        github: null,
-        demo: null,
+        github: 'https://github.com/Anmolkumar108/interactive-3d-portfolio',
+        demo: 'https://interactive-3d-portfolio-ten.vercel.app/',
+        demoLabel: 'Live Portfolio',
       },
     ],
   },
@@ -686,9 +689,8 @@ export const PORTFOLIO_OBJECTS = {
     cameraTarget: [2.35, 1.05, 2.38],
     summary:
       "I'm always interested in connecting with fellow developers, exploring new technologies, discussing ideas, and learning from new experiences.",
-    email: null,
-    emailStatusNote:
-      'Direct email address is pending final confirmation; use the message composer or social links below.',
+    email: 'akanmolbhumihar09@gmail.com',
+    emailStatusNote: null,
     resume: {
       available: false,
       url: null,
@@ -710,6 +712,11 @@ export const PORTFOLIO_OBJECTS = {
         label: 'LeetCode',
         handle: 'leetcode.com/u/anmolsingh001',
         url: 'https://leetcode.com/u/anmolsingh001/',
+      },
+      {
+        label: 'Email',
+        handle: 'akanmolbhumihar09@gmail.com',
+        url: 'mailto:akanmolbhumihar09@gmail.com',
       },
     ],
   },

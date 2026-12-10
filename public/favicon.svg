@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#040814" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="neon" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00d4ff" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)" />
+  <path
+    d="M32 6L54 19V45L32 58L10 45V19L32 6Z"
+    stroke="url(#neon)"
+    stroke-width="3.2"
+    fill="#071022"
+  />
+  <path
+    d="M32 14L47 23V41L32 50L17 41V23L32 14Z"
+    stroke="#00d4ff"
+    stroke-opacity="0.45"
+    stroke-width="1.6"
+  />
+  <text
+    x="32"
+    y="38"
+    text-anchor="middle"
+    fill="#f8fafc"
+    font-family="Arial, Helvetica, sans-serif"
+    font-size="18"
+    font-weight="800"
+    letter-spacing="1"
+  >
+    AK
+  </text>
+</svg>

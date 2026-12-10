@@ -4,6 +4,8 @@
 
 **Explore Anmol Kumar's interactive 3D developer studio in the browser — walk freely, inspect holographic stations, pick up the Education book from the shelf, sit at a triple-monitor workstation, and listen to built-in coding music.**
 
+🔗 **Live Portfolio**: [https://interactive-3d-portfolio-ten.vercel.app/](https://interactive-3d-portfolio-ten.vercel.app/)
+
 ![React](https://img.shields.io/badge/React-19.3-61DAFB?style=for-the-badge&logo=react&logoColor=0B1120)
 ![Three.js](https://img.shields.io/badge/Three.js-R3F-00D4FF?style=for-the-badge&logo=threedotjs&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.3-38BDF8?style=for-the-badge&logo=tailwindcss&logoColor=white)
@@ -73,6 +75,7 @@ Visitors start outside a modern studio entrance (`Press E to Enter`), step insid
 ```text
 interactive-3d-portfolio/
 ├── public/
+│   ├── favicon.svg                   # Custom neon hexagonal AK / FUTUREVERSE browser icon
 │   ├── certificates/
 │   │   ├── deloitte-technology-simulation.pdf
 │   │   └── freecodecamp-python.pdf
@@ -135,6 +138,8 @@ npm run build
 
 ## Connect With Me
 
+- **Portfolio**: [interactive-3d-portfolio-ten.vercel.app](https://interactive-3d-portfolio-ten.vercel.app/)
+- **Email**: [akanmolbhumihar09@gmail.com](mailto:akanmolbhumihar09@gmail.com)
 - **GitHub**: [Anmolkumar108](https://github.com/Anmolkumar108)
 - **LinkedIn**: [Anmol Kumar](https://www.linkedin.com/in/anmol-kumar-361b90343/)
 - **LeetCode**: [anmolsingh001](https://leetcode.com/u/anmolsingh001/)

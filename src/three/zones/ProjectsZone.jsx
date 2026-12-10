@@ -59,7 +59,7 @@ const PORTFOLIO_PROJECTS = [
     index: 5,
     title: 'FUTUREVERSE',
     category: '3D Web',
-    status: 'In Development',
+    status: 'Live',
     summary: 'Interactive 3D developer workspace & smart navigation.',
     stack: 'REACT • THREE.JS • R3F • GSAP • TAILWIND',
     accent: '#38bdf8',

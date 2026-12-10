@@ -573,26 +573,41 @@ export function createDigitalClockTexture() {
   canvas.height = height;
   const ctx = canvas.getContext('2d');
 
-  ctx.fillStyle = '#040711';
-  ctx.fillRect(0, 0, width, height);
-
-  ctx.strokeStyle = 'rgba(0, 212, 255, 0.45)';
-  ctx.lineWidth = 3;
-  ctx.strokeRect(8, 8, width - 16, height - 16);
-
-  ctx.fillStyle = '#00d4ff';
-  ctx.font = 'bold 78px monospace';
-  ctx.fillText('23:15', 46, 114);
-
-  ctx.fillStyle = '#a78bfa';
-  ctx.font = 'bold 20px monospace';
-  ctx.fillText('FUTUREVERSE', 308, 78);
-  ctx.fillStyle = '#94a3b8';
-  ctx.font = '16px monospace';
-  ctx.fillText('22°C  |  ONLINE', 308, 112);
-
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
+
+  const updateClock = () => {
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, '0');
+    const mm = String(now.getMinutes()).padStart(2, '0');
+    const sep = now.getSeconds() % 2 === 0 ? ':' : ' ';
+    const dateLabel = now
+      .toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short' })
+      .toUpperCase();
+
+    ctx.fillStyle = '#040711';
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.strokeStyle = 'rgba(0, 212, 255, 0.45)';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(8, 8, width - 16, height - 16);
+
+    ctx.fillStyle = '#00d4ff';
+    ctx.font = 'bold 78px monospace';
+    ctx.fillText(`${hh}${sep}${mm}`, 42, 118);
+
+    ctx.fillStyle = '#a78bfa';
+    ctx.font = 'bold 20px monospace';
+    ctx.fillText('FUTUREVERSE', 308, 76);
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '16px monospace';
+    ctx.fillText(`${dateLabel} • LIVE`, 308, 112);
+
+    texture.needsUpdate = true;
+  };
+
+  updateClock();
+  texture.userData.updateClock = updateClock;
   return texture;
 }
 
@@ -1013,9 +1028,9 @@ export function createContactTerminalTexture() {
   ctx.fillText("LET'S CONNECT // ANMOL KUMAR", 32, 54);
 
   const rows = [
-    { label: 'GITHUB', val: 'github.com/Anmolkumar108', color: '#38bdf8' },
-    { label: 'LINKEDIN', val: 'in/anmol-kumar-361b90343', color: '#c4b5fd' },
-    { label: 'LEETCODE', val: 'leetcode.com/u/anmolsingh001', color: '#00d4ff' },
+    { label: 'EMAIL', val: 'akanmolbhumihar09@gmail.com', color: '#38bdf8' },
+    { label: 'GITHUB', val: 'github.com/Anmolkumar108', color: '#c4b5fd' },
+    { label: 'LINKEDIN / LC', val: 'anmol-kumar | anmolsingh001', color: '#00d4ff' },
   ];
 
   rows.forEach((r, idx) => {

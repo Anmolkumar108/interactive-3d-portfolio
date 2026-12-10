@@ -79,6 +79,7 @@ export default function PortfolioPanel({
   const [formError, setFormError] = useState('');
   const [formSubmittedDraft, setFormSubmittedDraft] = useState(null);
   const [copiedDraft, setCopiedDraft] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
   const section = activeId ? PORTFOLIO_OBJECTS[activeId] : null;
 
@@ -131,6 +132,14 @@ export default function PortfolioPanel({
     } else {
       onSelect?.(id);
     }
+  };
+
+  const handleCopyEmail = (email) => {
+    if (!email) return;
+    navigator.clipboard?.writeText(email).then(() => {
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    });
   };
 
   const handleOpenCertModal = (cert) => {
@@ -376,10 +385,20 @@ export default function PortfolioPanel({
                   >
                     LeetCode ↗
                   </a>
+                  {section.socialLinks.email && (
+                    <a
+                      href={`mailto:${section.socialLinks.email}`}
+                      className="rounded-lg border border-slate-700 bg-slate-950/75 px-3 py-1.5 font-mono text-xs text-emerald-300 hover:border-emerald-400/50"
+                    >
+                      Email ↗
+                    </a>
+                  )}
                 </div>
-                <span className="font-mono text-[11px] text-slate-400">
-                  Email: Open Contact section to compose inquiry
-                </span>
+                {section.socialLinks.email && (
+                  <span className="font-mono text-[11px] text-cyan-200">
+                    {section.socialLinks.email}
+                  </span>
+                )}
               </div>
             </div>
           )}
@@ -896,7 +915,7 @@ export default function PortfolioPanel({
                               rel="noreferrer"
                               className="rounded-xl border border-violet-400/45 bg-violet-500/15 px-4 py-2 font-mono text-xs font-semibold text-violet-200"
                             >
-                              Live Demo ↗
+                              {activeSingleProject.demoLabel || 'Live Demo'} ↗
                             </a>
                           )}
                         </div>
@@ -980,7 +999,7 @@ export default function PortfolioPanel({
                               rel="noreferrer"
                               className="rounded-lg border border-violet-400/40 bg-violet-500/15 px-3 py-1.5 font-mono text-xs text-violet-200"
                             >
-                              Live Demo ↗
+                              {project.demoLabel || 'Live Demo'} ↗
                             </a>
                           )}
                         </div>
@@ -1284,12 +1303,37 @@ export default function PortfolioPanel({
                     </a>
                   ))}
 
-                  <div className="rounded-xl border border-slate-800 bg-slate-900/55 p-3.5">
-                    <p className="font-mono text-[11px] text-slate-400 uppercase">Email</p>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-300">
-                      {section.emailStatusNote}
-                    </p>
-                  </div>
+                  {section.email ? (
+                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-cyan-400/35 bg-cyan-500/10 p-3.5">
+                      <div>
+                        <p className="font-mono text-[10px] tracking-wider text-cyan-300 uppercase">
+                          Direct Gmail
+                        </p>
+                        <a
+                          href={`mailto:${section.email}`}
+                          className="mt-0.5 block font-mono text-xs font-semibold text-white hover:text-cyan-200"
+                        >
+                          {section.email}
+                        </a>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleCopyEmail(section.email)}
+                        className="rounded-lg border border-cyan-400/45 bg-slate-950/75 px-3 py-1.5 font-mono text-[11px] text-cyan-200 hover:bg-slate-900 cursor-pointer"
+                      >
+                        {copiedEmail ? 'Copied!' : 'Copy Email'}
+                      </button>
+                    </div>
+                  ) : (
+                    section.emailStatusNote && (
+                      <div className="rounded-xl border border-slate-800 bg-slate-900/55 p-3.5">
+                        <p className="font-mono text-[11px] text-slate-400 uppercase">Email</p>
+                        <p className="mt-1 text-xs leading-relaxed text-slate-300">
+                          {section.emailStatusNote}
+                        </p>
+                      </div>
+                    )
+                  )}
 
                   <div className="rounded-xl border border-slate-800 bg-slate-900/55 p-3.5">
                     <div className="flex items-center justify-between gap-3">
@@ -1388,12 +1432,25 @@ export default function PortfolioPanel({
                   {formSubmittedDraft && (
                     <div className="space-y-2 rounded-xl border border-cyan-400/40 bg-cyan-500/10 p-3 text-xs text-cyan-100">
                       <p className="font-semibold text-cyan-200">
-                        Inquiry draft validated ({formSubmittedDraft.createdAt})
+                        Inquiry ready to send ({formSubmittedDraft.createdAt})
                       </p>
                       <p className="text-[11px] leading-relaxed text-slate-300">
-                        No automated email backend is connected on this static portfolio yet. Copy your formatted message below or reach Anmol Kumar directly via LinkedIn or GitHub.
+                        Click &ldquo;Open Email App&rdquo; to send directly to{' '}
+                        <strong className="text-white">{section.email}</strong>, or copy the formatted message below.
                       </p>
                       <div className="flex flex-wrap gap-2">
+                        {section.email && (
+                          <a
+                            href={`mailto:${section.email}?subject=${encodeURIComponent(
+                              formSubmittedDraft.subject
+                            )}&body=${encodeURIComponent(
+                              `Hi Anmol,\n\nFrom: ${formSubmittedDraft.name} (${formSubmittedDraft.email})\n\n${formSubmittedDraft.message}`
+                            )}`}
+                            className="rounded-lg border border-cyan-400/50 bg-cyan-500/20 px-3 py-1 font-mono text-[11px] font-semibold text-cyan-100 hover:bg-cyan-500/30"
+                          >
+                            Open Email App ↗
+                          </a>
+                        )}
                         <button
                           type="button"
                           onClick={handleCopyComposedMessage}

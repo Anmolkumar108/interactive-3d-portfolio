@@ -214,7 +214,11 @@ export default function WallDecor({
   );
 
   useEffect(() => {
+    const timer = window.setInterval(() => {
+      textures.clock?.userData?.updateClock?.();
+    }, 1000);
     return () => {
+      clearInterval(timer);
       Object.values(textures).forEach((t) => t.dispose());
     };
   }, [textures]);

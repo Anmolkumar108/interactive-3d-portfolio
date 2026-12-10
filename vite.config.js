@@ -4,4 +4,17 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  build: {
+    chunkSizeWarningLimit: 750,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/three/')) return 'vendor-three';
+          if (id.includes('node_modules/@react-three/')) return 'vendor-r3f';
+          if (id.includes('node_modules/gsap/')) return 'vendor-gsap';
+          return undefined;
+        },
+      },
+    },
+  },
 });
