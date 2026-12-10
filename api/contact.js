@@ -19,7 +19,16 @@ export default async function handler(req, res) {
     return res.status(405).json({ ok: false, error: 'Method not allowed' });
   }
 
-  const { name, email, subject, message } = req.body || {};
+  let payload = req.body || {};
+  if (typeof payload === 'string') {
+    try {
+      payload = JSON.parse(payload);
+    } catch {
+      return res.status(400).json({ ok: false, error: 'Invalid JSON request body.' });
+    }
+  }
+
+  const { name, email, subject, message } = payload;
   const cleanName = String(name || '').trim();
   const cleanEmail = String(email || '').trim();
   const cleanSubject = String(subject || '').trim();
@@ -33,8 +42,8 @@ export default async function handler(req, res) {
     return res.status(400).json({ ok: false, error: 'Invalid email address.' });
   }
 
-  const gmailUser = process.env.GMAIL_USER || 'akanmolbhumihar09@gmail.com';
-  const gmailPass = process.env.GMAIL_APP_PASSWORD;
+  const gmailUser = String(process.env.GMAIL_USER || 'akanmolbhumihar09@gmail.com').trim();
+  const gmailPass = String(process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');
 
   if (!gmailPass) {
     return res.status(503).json({
