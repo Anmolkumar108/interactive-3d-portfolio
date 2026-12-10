@@ -174,7 +174,7 @@ export default function PortfolioPanel({
     const targetEmail = section?.email || 'akanmolbhumihar09@gmail.com';
     const timeLabel = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     const controller = new AbortController();
-    const timeoutId = window.setTimeout(() => controller.abort(), 8000);
+    const timeoutId = window.setTimeout(() => controller.abort(), 25000);
 
     try {
       const res = await fetch('/api/contact', {
@@ -226,7 +226,7 @@ export default function PortfolioPanel({
         delivered: false,
         serverNote:
           err?.name === 'AbortError'
-            ? 'Request timed out after 8 seconds. Use "Open Email App" below.'
+            ? 'Request timed out after 25 seconds. Use "Open Email App" below.'
             : 'Unable to reach /api/contact endpoint. Use "Open Email App" below.',
         createdAt: timeLabel,
       });
