@@ -586,7 +586,7 @@ export const PORTFOLIO_OBJECTS = {
     cameraPosition: [-1.22, 1.64, 1.4],
     cameraTarget: [-3.15, 1.64, 1.4],
     summary:
-      'Seven individual certificates framed on the glass wall, each linked directly to its original Google Drive document with high-resolution preview and zoom.',
+      'Eight individual certificates framed on the glass wall, each featuring high-resolution previews with zoom and original verification links.',
     credentials: [
       {
         id: 'cert-01',
@@ -646,11 +646,30 @@ export const PORTFOLIO_OBJECTS = {
       {
         id: 'cert-07',
         index: '07',
-        title: 'Python',
-        description: 'Certificate related to Python learning.',
+        title: 'Python Developer Certification',
+        issuer: 'freeCodeCamp.org',
+        date: 'September 15, 2026',
+        description:
+          'Completed the freeCodeCamp Python Developer Certification (~300 hours of coursework covering Python fundamentals, problem solving, and practical coding).',
+        localUrl: '/images/cert-python.png',
         ...getGoogleDrivePreviewUrls(
           'https://drive.google.com/file/d/1CQXL6vfwxQY4Ypt0tILnNMGGJEwyAXHE/view?usp=drive_link'
         ),
+        originalUrl:
+          'https://www.freecodecamp.org/certification/fcc-3e6a0b5f-a676-438e-b2ae-106895a3057c/python-v9',
+      },
+      {
+        id: 'cert-08',
+        index: '08',
+        title: 'Deloitte Technology Job Simulation',
+        issuer: 'Deloitte • Forage',
+        date: 'December 9, 2026',
+        description:
+          'Certificate of Completion for completing Deloitte’s practical real-world Technology Job Simulation tasks in Coding and Software Development (Issued by Forage • Verification Codes: 6b1973410a9b61d295b19e64 / 6b196db71d024dcb74723274).',
+        localUrl: '/images/cert-deloitte.png',
+        thumbnailUrl: '/images/cert-deloitte.png',
+        directUrl: '/images/cert-deloitte.png',
+        originalUrl: '/certificates/deloitte-technology-simulation.pdf',
       },
     ],
   },

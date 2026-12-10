@@ -192,10 +192,16 @@ export default function WallDecor({
         accent: '#38bdf8',
       }),
       cert7: createWallFrameTexture({
-        badge: 'CERTIFICATE 07 // PROGRAMMING',
-        title: 'PYTHON',
-        subtitle: 'Python Programming Certificate',
+        badge: 'CERTIFICATE 07 // FREECODECAMP',
+        title: 'PYTHON DEVELOPER',
+        subtitle: '300 Hours • freeCodeCamp',
         accent: '#00d4ff',
+      }),
+      cert8: createWallFrameTexture({
+        badge: 'CERTIFICATE 08 // DELOITTE',
+        title: 'TECH JOB SIMULATION',
+        subtitle: 'Coding & Development • Forage',
+        accent: '#10b981',
       }),
       art1: createWallFrameTexture({
         title: 'NEURAL HORIZON 01',
@@ -255,15 +261,16 @@ export default function WallDecor({
           </mesh>
         </group>
 
-        {/* Individual Clickable Certificate Frames (clicking one opens ONLY that certificate) */}
+        {/* Individual Clickable Certificate Frames (4x2 gallery: clicking one opens ONLY that certificate) */}
         {[
           { id: 'cert-01', label: 'HackSphere 2.0 Certificate', pos: [-2.14, 1.92, 0.024], w: 0.45, h: 0.34, tex: textures.cert1, accent: '#00d4ff', accentName: 'cyan' },
           { id: 'cert-02', label: 'HackSphere 2K25 Certificate', pos: [-1.65, 1.92, 0.024], w: 0.45, h: 0.34, tex: textures.cert2, accent: '#8b5cf6', accentName: 'purple' },
           { id: 'cert-03', label: 'Cybersecurity Finance Certificate', pos: [-1.16, 1.92, 0.024], w: 0.45, h: 0.34, tex: textures.cert3, accent: '#38bdf8', accentName: 'cyan' },
           { id: 'cert-04', label: 'Full Stack Development Certificate', pos: [-0.67, 1.92, 0.024], w: 0.45, h: 0.34, tex: textures.cert4, accent: '#00d4ff', accentName: 'cyan' },
-          { id: 'cert-05', label: 'ADCA Certificate', pos: [-1.92, 1.4, 0.024], w: 0.47, h: 0.35, tex: textures.cert5, accent: '#8b5cf6', accentName: 'purple' },
-          { id: 'cert-06', label: 'Generative AI Literacy Certificate', pos: [-1.4, 1.4, 0.024], w: 0.47, h: 0.35, tex: textures.cert6, accent: '#38bdf8', accentName: 'cyan' },
-          { id: 'cert-07', label: 'Python Certificate', pos: [-0.88, 1.4, 0.024], w: 0.47, h: 0.35, tex: textures.cert7, accent: '#00d4ff', accentName: 'cyan' },
+          { id: 'cert-05', label: 'ADCA Certificate', pos: [-2.14, 1.4, 0.024], w: 0.45, h: 0.34, tex: textures.cert5, accent: '#8b5cf6', accentName: 'purple' },
+          { id: 'cert-06', label: 'Generative AI Literacy Certificate', pos: [-1.65, 1.4, 0.024], w: 0.45, h: 0.34, tex: textures.cert6, accent: '#38bdf8', accentName: 'cyan' },
+          { id: 'cert-07', label: 'Python Developer Certification (freeCodeCamp)', pos: [-1.16, 1.4, 0.024], w: 0.45, h: 0.34, tex: textures.cert7, accent: '#00d4ff', accentName: 'cyan' },
+          { id: 'cert-08', label: 'Deloitte Technology Job Simulation', pos: [-0.67, 1.4, 0.024], w: 0.45, h: 0.34, tex: textures.cert8, accent: '#10b981', accentName: 'cyan' },
         ].map((cert) => (
           <InteractiveObject
             key={cert.id}

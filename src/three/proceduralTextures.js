@@ -387,7 +387,7 @@ export function createSideMonitorTexture() {
     { label: 'TECHNICAL SKILLS', val: 'Python • C • HTML/CSS • Git', color: '#00d4ff' },
     { label: 'EDUCATION', val: 'BCA (2025-28) • ADCA • BSEB', color: '#8b5cf6' },
     { label: 'ACHIEVEMENTS', val: 'HackSphere 2.0 & 2K25', color: '#38bdf8' },
-    { label: 'CERTIFICATES', val: '7 Verified Certificates', color: '#a78bfa' },
+    { label: 'CERTIFICATES', val: '8 Verified Certificates', color: '#a78bfa' },
     { label: 'GITHUB', val: 'github.com/Anmolkumar108', color: '#00d4ff' },
   ];
 

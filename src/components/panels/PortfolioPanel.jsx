@@ -1098,6 +1098,8 @@ export default function PortfolioPanel({
                         <div>
                           <p className="font-mono text-[11px] tracking-wider text-violet-300 uppercase">
                             Certificate {activeSingleCert.index}
+                            {activeSingleCert.issuer ? ` // ${activeSingleCert.issuer}` : ''}
+                            {activeSingleCert.date ? ` • ${activeSingleCert.date}` : ''}
                           </p>
                           <h3 className="font-display text-xl font-bold text-white">
                             {activeSingleCert.title}
@@ -1141,6 +1143,7 @@ export default function PortfolioPanel({
                           }}
                         >
                           <GoogleDriveImage
+                            localUrl={activeSingleCert.localUrl}
                             thumbnailUrl={activeSingleCert.thumbnailUrl}
                             directUrl={activeSingleCert.directUrl}
                             originalUrl={activeSingleCert.originalUrl}
@@ -1203,6 +1206,7 @@ export default function PortfolioPanel({
                             className="group relative block w-full cursor-pointer overflow-hidden rounded-xl border border-slate-700/80 bg-[#050914] p-1.5"
                           >
                             <GoogleDriveImage
+                              localUrl={cert.localUrl}
                               thumbnailUrl={cert.thumbnailUrl}
                               directUrl={cert.directUrl}
                               originalUrl={cert.originalUrl}
@@ -1220,6 +1224,7 @@ export default function PortfolioPanel({
 
                           <p className="mt-3 font-mono text-[10px] tracking-wider text-violet-300 uppercase">
                             Certificate {cert.index}
+                            {cert.issuer ? ` • ${cert.issuer}` : ''}
                           </p>
                           <h3 className="mt-0.5 font-display text-sm font-bold text-white">
                             {cert.title}
@@ -1701,6 +1706,7 @@ export default function PortfolioPanel({
                 }}
               >
                 <GoogleDriveImage
+                  localUrl={selectedCertificate.localUrl}
                   thumbnailUrl={selectedCertificate.thumbnailUrl}
                   directUrl={selectedCertificate.directUrl}
                   originalUrl={selectedCertificate.originalUrl}

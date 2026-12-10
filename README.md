@@ -33,7 +33,7 @@ Visitors start outside a modern studio entrance (`Press E to Enter`), step insid
 | **Skills** | Four Back-Wall Holo Panels | **Programming Languages** (Python, C), **Web Technologies** (HTML, CSS), **Development Tools** (Git, GitHub, VS Code, Expo Go) & **Currently Learning** (Full Stack Web Dev, Basic Cybersecurity) |
 | **Projects** | Right-Wall Display Array | Five clickable displays (**StudyMate AI**, **KisanSetu**, **Sanskari AI Assistant**, **Calculator App**, **FUTUREVERSE**) opening dedicated single-project views or the full gallery |
 | **Achievements** | Illuminated Showcase Cabinet | Dual participation pedestals (**HackSphere 2.0 2K26** & **HackSphere 2K25**) with **Certificate of Participation** previews |
-| **Certificates** | Left-Wall Glass Frame Gallery | Seven individual clickable frames (**HackSphere 2.0**, **HackSphere 2K25**, **Cybersecurity Finance**, **Full Stack Development**, **ADCA**, **Generative AI Literacy**, **Python**) with zoomable (`100%–250%`) Google Drive previews |
+| **Certificates** | Left-Wall Glass Frame Gallery | Eight individual clickable frames (**HackSphere 2.0**, **HackSphere 2K25**, **Cybersecurity Finance**, **Full Stack Development**, **ADCA**, **Generative AI Literacy**, **Python Developer Certification — freeCodeCamp**, **Deloitte Technology Job Simulation — Forage**) with zoomable (`100%–250%`) previews |
 | **Contact** | Communication Terminal | Verified GitHub, LinkedIn & LeetCode links, validated client-side inquiry composer & Resume status |
 
 ### Studio Immersion & Controls
@@ -73,8 +73,13 @@ Visitors start outside a modern studio entrance (`Press E to Enter`), step insid
 ```text
 interactive-3d-portfolio/
 ├── public/
+│   ├── certificates/
+│   │   ├── deloitte-technology-simulation.pdf
+│   │   └── freecodecamp-python.pdf
 │   └── images/
-│       └── anmol-profile.jpg         # Developer portrait used in Home, About & 3D Wall Frame
+│       ├── anmol-profile.jpg         # Developer portrait used in Home, About & 3D Wall Frame
+│       ├── cert-deloitte.png         # Deloitte Technology Job Simulation preview
+│       └── cert-python.png           # freeCodeCamp Python Developer Certification preview
 ├── src/
 │   ├── components/
 │   │   ├── desktop/                  # Triple-monitor Desktop OS overlay
@@ -94,7 +99,7 @@ interactive-3d-portfolio/
 │   │   ├── RoomEnvironment.jsx       # Studio architecture, perimeter LEDs & rugs
 │   │   ├── RoomLighting.jsx          # Dynamic LIGHTS ON / OFF PBR lighting rig
 │   │   ├── StudioScene.jsx           # Root R3F 3D scene composition
-│   │   └── WallDecor.jsx             # 7 clickable 3D certificate glass frames, clock & portrait frame
+│   │   └── WallDecor.jsx             # 8 clickable 3D certificate glass frames, clock & portrait frame
 │   ├── utils/
 │   │   └── studioAudio.js            # Built-in Web Audio API coding music synthesizer
 │   ├── App.jsx                       # Application state, navigation choreography & keyboard shortcuts

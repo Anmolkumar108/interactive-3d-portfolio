@@ -210,7 +210,7 @@ export function parseVisitorCommand(rawText) {
   if (text.includes('achiev') || text.includes('trophy') || text.includes('award') || text.includes('hacksphere') || text.includes('hackathon')) {
     return { type: 'navigate', destinationId: 'trophy', label: 'Achievements' };
   }
-  if (text.includes('certif') || text.includes('credential') || text.includes('adca') || text.includes('generative')) {
+  if (text.includes('certif') || text.includes('credential') || text.includes('adca') || text.includes('generative') || text.includes('deloitte') || text.includes('forage') || text.includes('freecodecamp')) {
     return { type: 'navigate', destinationId: 'certificates', label: 'Certificates' };
   }
   if (text.includes('educat') || text.includes('book') || text.includes('study') || text.includes('bca') || text.includes('sityog') || text.includes('bseb') || text.includes('degree')) {

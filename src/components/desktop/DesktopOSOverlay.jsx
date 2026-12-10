@@ -337,6 +337,7 @@ export default function DesktopOSOverlay({
                       >
                         <div>
                           <GoogleDriveImage
+                            localUrl={c.localUrl}
                             thumbnailUrl={c.thumbnailUrl}
                             directUrl={c.directUrl}
                             originalUrl={c.originalUrl}
